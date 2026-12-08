@@ -23,3 +23,16 @@ The "Ask the Panel" form sends each question straight to the chosen panellist's 
 1. Settings → General → Danger Zone → **Change visibility → Public** (free Pages needs a public repo).
 2. Settings → **Pages** → Source: *Deploy from a branch* → Branch: `main` / `(root)` → Save.
 3. The site will be live in 1–2 minutes at `https://norlila01.github.io/<repo-name>/`.
+
+## Q&A settings (live question collection)
+At the top of the `<script>` in `index.html`:
+```js
+const QA = { open: true, closeAt: "", cc: "" };
+```
+- `open: false` closes the question form immediately (visitors see "提问已截止 / Questions are now closed").
+- `closeAt: "2026-12-20T15:30:00+08:00"` closes it automatically at that time (open pages update within 20 seconds).
+- `cc: "interpreter@example.com"` sends a copy of every question to the interpreter / secretariat.
+
+Each question is machine-translated (MyMemory, free) before sending, so the email contains the original Chinese
+question plus an English translation (or the reverse for English questions). If translation fails, the question is
+still sent without it.

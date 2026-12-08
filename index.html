@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Bilingual English and Chinese event website for the International Seminar on Halal Industry Collaborations in Shenzhen, on Chinese companies going global and accessing halal markets. Visitors switch language, follow the tentative programme on a horizontal timeline, meet the panellists and their expertise, and send a question that goes straight to the chosen panellist's email. Clean white civic layout with a maroon band, gold and sand accents and rounded cards with coloured top borders.">
 <meta name="description" content="International Seminar on Halal Industry Collaborations, Shenzhen 2026 · 清真产业合作国际研讨会（深圳）2026 · Chinese Companies Going Global and Accessing Halal Markets">
 <meta name="theme-color" content="#5c001f">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 
@@ -87,10 +87,12 @@
         <label><span data-en="Organisation (optional)" data-zh="单位（选填）">Organisation (optional)</span><input id="qOrg" name="organisation" autocomplete="organization"></label>
         <label><span data-en="Question for" data-zh="提问对象">Question for</span><select id="qPanel" required></select></label>
       </div>
-      <label><span data-en="Your question" data-zh="您的问题">Your question</span><textarea id="qText" name="question" rows="5" required></textarea></label>
+      <label><span data-en="Your question" data-zh="您的问题">Your question</span><textarea id="qText" name="question" rows="5" maxlength="480" required></textarea></label>
+      <p class="count" id="qCount"></p>
       <button class="btn" type="submit" id="qSend" data-en="Send question →" data-zh="提交问题 →">Send question →</button>
       <p id="qMsg" class="msg" role="status"></p>
     </form>
+    <div id="qClosed" class="closed" hidden></div>
   </div>
 </section>
 
@@ -196,6 +198,12 @@
 
 <script>
 {
+  /* ====== Q&A SETTINGS — edit here / 提问设置 ======
+     open:    false = close the question form now / 改成 false 立即关闭提问
+     closeAt: the form closes itself at this time, e.g. "2026-12-20T15:30:00+08:00" (Malaysia/China time). "" = no auto close.
+     cc:      interpreter / secretariat email(s) that get a copy of every question, comma separated. "" = none. */
+  const QA = { open: true, closeAt: "", cc: "" };
+
   /* ====== PANEL LIST — edit here / 在此编辑嘉宾资料 ======
      email: where questions for this panellist are sent. */
   const PANELS = [
@@ -216,10 +224,12 @@
   const T = {
     en:{ exp:"Expertise", ask:"Ask a question", pick:"Choose a panellist", sending:"Sending…",
          ok:"Thank you. Your question has been sent to the panellist.", fill:"Please fill in your name, a valid email, the panellist and your question.",
-         fail:"Could not send automatically. Your email app will open with the question ready to send." },
+         fail:"Could not send automatically. Your email app will open with the question ready to send.",
+         closed:"Questions are now closed. The Q&A session is starting — thank you for your questions!", left:"characters left" },
     zh:{ exp:"专长领域", ask:"向TA提问", pick:"请选择嘉宾", sending:"发送中…",
          ok:"谢谢！您的问题已发送给嘉宾。", fill:"请填写姓名、有效邮箱、提问对象和问题。",
-         fail:"无法自动发送，将打开您的邮件应用，问题已填好，请点击发送。" }
+         fail:"无法自动发送，将打开您的邮件应用，问题已填好，请点击发送。",
+         closed:"提问已截止，问答环节即将开始，感谢您的提问！", left:"剩余字数" }
   };
   let lang = 'en';
   const $ = id => document.getElementById(id);
@@ -251,6 +261,7 @@
     document.querySelectorAll('[data-' + l + ']').forEach(el => { el.innerHTML = el.dataset[l]; });
     btns.forEach(b => b.classList.toggle('on', b.dataset.lang === l));
     renderPanels();
+    if (typeof applyOpen === 'function') { applyOpen(); updateCount(); }
     try { localStorage.setItem('lang', l); } catch(e){}
   }
   btns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
@@ -260,29 +271,66 @@
   });
 
   /* Questions are emailed through FormSubmit (https://formsubmit.co), a free service
-     that works on GitHub Pages. The first question to each panel email triggers a
-     one-time activation email that the panellist must confirm. */
+     that works on GitHub Pages. The first question to each email address triggers a
+     one-time activation email that must be confirmed.
+     Each question is machine-translated (MyMemory, free) so the email holds the
+     original plus an English (or Chinese) translation for the panellist and interpreter. */
   const form = $('qform'), msg = $('qMsg'), send = $('qSend');
+
+  const isOpen = () => QA.open && !(QA.closeAt && Date.now() >= new Date(QA.closeAt).getTime());
+  function applyOpen(){
+    const open = isOpen();
+    form.hidden = !open;
+    $('qClosed').hidden = open;
+    $('qClosed').textContent = T[lang].closed;
+  }
+
+  function updateCount(){ const n = 480 - $('qText').value.length; $('qCount').textContent = `${T[lang].left}: ${n}`; }
+  $('qText').addEventListener('input', updateCount);
+
+  async function translate(text){
+    const hasZh = /[\u3400-\u9fff]/.test(text);
+    const pair = hasZh ? 'zh-CN|en' : 'en|zh-CN';
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 7000);
+    try {
+      const r = await fetch('https://api.mymemory.translated.net/get?langpair=' + encodeURIComponent(pair) + '&q=' + encodeURIComponent(text), { signal: ctl.signal });
+      const d = await r.json();
+      const out = d && d.responseData && d.responseData.translatedText;
+      if (!out || /MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(out)) return { label: '', text: '' };
+      return { label: hasZh ? 'English translation (machine)' : '中文翻译（机器翻译）', text: out };
+    } catch(e){ return { label: '', text: '' }; }
+    finally { clearTimeout(t); }
+  }
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (!isOpen()){ applyOpen(); return; }
     const name = $('qName').value.trim(), email = $('qEmail').value.trim(), org = $('qOrg').value.trim(),
           text = $('qText').value.trim(), idx = $('qPanel').value;
     if (!name || !/^\S+@\S+\.\S+$/.test(email) || idx === '' || !text){ msg.textContent = T[lang].fill; msg.className = 'msg err'; return; }
-    const p = PANELS[+idx], subject = `International Seminar on Halal Industry Collaborations, Shenzhen 2026 – Question for ${p.name}`;
+    const p = PANELS[+idx];
     send.disabled = true; msg.textContent = T[lang].sending; msg.className = 'msg';
+    const tr = await translate(text);
+    const short = (tr.label.startsWith('English') ? tr.text : text).slice(0, 70);
+    const subject = `[Q&A] Question for ${p.name}: ${short}`;
+    const fields = { 'Panellist': p.name, 'Question (original)': text };
+    if (tr.text) fields[tr.label] = tr.text;
+    Object.assign(fields, { 'Participant name': name, 'Participant email': email, 'Organisation': org || '-',
+                            'Sent at': new Date().toLocaleString('en-GB', { timeZone: 'Asia/Kuala_Lumpur' }) + ' (MYT)' });
+    const payload = Object.assign({ _subject: subject, _replyto: email, _template: 'table', _captcha: 'false' }, fields);
+    if (QA.cc) payload._cc = QA.cc;
     try {
       const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(p.email), {
         method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body: JSON.stringify({ _subject:subject, _replyto:email, _template:'table', _captcha:'false',
-                               Name:name, Email:email, Organisation:org || '-', Question:text })
+        body: JSON.stringify(payload)
       });
       const d = await r.json().catch(() => ({}));
       if (!r.ok || String(d.success) === 'false') throw new Error('send failed');
-      msg.textContent = T[lang].ok; msg.className = 'msg ok'; form.reset();
+      msg.textContent = T[lang].ok; msg.className = 'msg ok'; form.reset(); updateCount();
     } catch(err){
       msg.textContent = T[lang].fail; msg.className = 'msg err';
-      const body = `Name: ${name}\nEmail: ${email}\nOrganisation: ${org || '-'}\n\nQuestion:\n${text}`;
-      location.href = `mailto:${p.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      const body = Object.entries(fields).map(([k,v]) => `${k}:\n${v}`).join('\n\n');
+      location.href = `mailto:${p.email}?${QA.cc ? 'cc=' + encodeURIComponent(QA.cc) + '&' : ''}subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     } finally { send.disabled = false; }
   });
 
@@ -292,6 +340,7 @@
     setTimeout(() => { b.textContent = b.dataset[lang]; }, 1800);
   }));
 
+  setInterval(applyOpen, 20000);
   let saved = null; try { saved = localStorage.getItem('lang'); } catch(e){}
   setLang(saved === 'en' ? 'en' : 'zh');
 }
