@@ -7,10 +7,7 @@
 <meta name="claude:search" content="Bilingual English and Chinese event website for the International Seminar on Halal Industry Collaborations in Shenzhen, on Chinese companies going global and accessing halal markets. Visitors switch language, follow the tentative programme on a horizontal timeline, meet the panellists and their expertise, and send a question that goes straight to the chosen panellist's email. Clean white civic layout with a maroon band, gold and sand accents and rounded cards with coloured top borders.">
 <meta name="description" content="International Seminar on Halal Industry Collaborations, Shenzhen 2026 · 清真产业合作国际研讨会（深圳）2026 · Chinese Companies Going Global and Accessing Halal Markets">
 <meta name="theme-color" content="#5c001f">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+SC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -38,9 +35,9 @@
       <a href="#programme" data-en="Programme" data-zh="议程">Programme</a>
       <a href="#venue" data-en="Venue" data-zh="地点">Venue</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button data-lang="en" class="on">EN</button>
-      <button data-lang="zh">中文</button>
+    <div class="lang" role="group" aria-label="语言 Language">
+      <button data-lang="zh"><span class="gl" aria-hidden="true">文</span>中文</button>
+      <button data-lang="en" class="on"><span class="gl" aria-hidden="true">A</span>English</button>
     </div>
   </div>
 </header>
@@ -267,7 +264,7 @@
   });
 
   let saved = null; try { saved = localStorage.getItem('lang'); } catch(e){}
-  setLang(saved === 'zh' ? 'zh' : 'en');
+  setLang(saved === 'en' ? 'en' : 'zh');
 }
 </script>
 </body>

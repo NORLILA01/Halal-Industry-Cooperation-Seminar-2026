@@ -5,11 +5,14 @@
   COLOUR  UTM palette: maroon #5c001f, gold #f8a617, moccasin/sand #ffe6bf on white
   TYPE    Figtree 800 + Figtree; Noto Sans SC for 中文
 */
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(assets/fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(assets/fonts/figtree-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:800;font-display:swap;src:url(assets/fonts/figtree-latin-800-normal.woff2) format("woff2")}
 :root{--bg:#fff;--ink:#2a1016;--mute:#6b5a55;--line:#f0dcc0;--card:#fff6e8;--g:#5c001f;--r:#5c001f;--gold:#f8a617;--goldt:#9a6200;--sand:#ffe6bf}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font:16px/1.55 Figtree,"Noto Sans SC",system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
-html[lang^=zh] body{font-family:"Noto Sans SC",Figtree,sans-serif}
+body{font:16px/1.55 Figtree,"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
+html[lang^=zh] body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",Figtree,sans-serif}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
 .wrap.narrow{max-width:860px}
@@ -31,14 +34,15 @@ h2{font-size:clamp(26px,3.2vw,38px);text-align:center;margin-bottom:10px}
 .links a{flex:none;text-decoration:none;font-weight:600;font-size:14.5px;padding:10px 12px;border-radius:22px}
 .links a:hover{background:var(--card)}
 .lang{display:flex;gap:4px;margin-left:auto;flex:none}
-.lang button{min-height:40px;padding:6px 12px;border-radius:22px;border:1.5px solid var(--g);background:transparent;color:var(--g);font:600 14px Figtree,"Noto Sans SC",sans-serif;cursor:pointer}
+.lang{background:var(--card);padding:4px;border-radius:30px;border:1.5px solid var(--line)}
+.lang button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 20px;border-radius:26px;border:0;background:transparent;color:var(--g);font:800 17px Figtree,"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",sans-serif;cursor:pointer}
 .lang button.on{background:var(--g);color:#fff}
 
 /* hero */
 .hero{text-align:center;padding:clamp(48px,7vw,88px) 0 clamp(40px,5vw,64px);background:radial-gradient(1200px 520px at 50% -10%,#ffe6bf,#fff)}
 .lockup{display:inline-flex;align-items:center;gap:22px;margin-bottom:22px;text-align:left}
 .mark-logo{width:clamp(84px,10vw,124px);height:clamp(84px,10vw,124px);flex:none}
-.w1{font:900 clamp(30px,4.4vw,52px)/1.05 "Noto Sans SC",sans-serif;letter-spacing:-.01em}
+.w1{font:900 clamp(30px,4.4vw,52px)/1.05 "PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",sans-serif;letter-spacing:-.01em}
 .w1 .n{color:var(--g)}.w1 .r{color:var(--r)}
 .w2{display:flex;align-items:center;gap:10px;margin-top:10px}
 
@@ -49,7 +53,7 @@ h2{font-size:clamp(26px,3.2vw,38px);text-align:center;margin-bottom:10px}
 html[lang^=zh] .hero h1{font-weight:900}
 .lede{max-width:760px;margin:14px auto 0;color:var(--mute);font-size:17px}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border-radius:24px;border:1.5px solid var(--r);background:var(--r);color:#fff;font:800 15px Figtree,"Noto Sans SC",sans-serif;text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border-radius:24px;border:1.5px solid var(--r);background:var(--r);color:#fff;font:800 15px Figtree,"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{filter:brightness(1.25)}
 .band .btn,.btn.goldb{background:var(--gold);border-color:var(--gold);color:var(--g)}
 .btn.ghost{background:#fff;color:var(--g);border-color:var(--g)}
@@ -101,7 +105,7 @@ html[lang^=zh] .hero h1{font-weight:900}
 .form{display:grid;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;border-top:6px solid var(--gold)}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .form label span{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
-.form input,.form select,.form textarea{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:16px Figtree,"Noto Sans SC",sans-serif}
+.form input,.form select,.form textarea{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:16px Figtree,"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",sans-serif}
 .form textarea{resize:vertical}
 .form .btn{justify-self:start}
 .form .btn:disabled{opacity:.6;cursor:wait}
@@ -155,3 +159,8 @@ html[lang^=zh] .hero h1{font-weight:900}
 .asklink{background:var(--g);color:#fff!important;padding:10px 18px;border-radius:22px;min-height:44px;display:inline-flex;align-items:center}
 .asklink:hover{text-decoration:none!important;background:#7a0a2e}
 #ask .form{box-shadow:0 14px 36px rgba(92,0,31,.12)}
+
+.lang .gl{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sand);color:var(--g);font-size:14px;font-weight:800}
+.lang button.on .gl{background:var(--gold)}
+.nav-inner{height:72px}
+@media (max-width:600px){.lang button{min-height:46px;padding:6px 14px;font-size:16px}.lang .gl{display:none}}
