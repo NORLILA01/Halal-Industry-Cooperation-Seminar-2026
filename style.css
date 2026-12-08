@@ -35,7 +35,7 @@ h2{font-size:clamp(26px,3.2vw,38px);text-align:center;margin-bottom:10px}
 .lang button.on{background:var(--g);color:#fff}
 
 /* hero */
-.hero{text-align:center;padding:clamp(36px,5vw,64px) 0 clamp(36px,5vw,56px);background:radial-gradient(1200px 520px at 50% -10%,#e6ecf8,#fff)}
+.hero{text-align:center;padding:clamp(48px,7vw,88px) 0 clamp(40px,5vw,64px);background:radial-gradient(1200px 520px at 50% -10%,#e6ecf8,#fff)}
 .lockup{display:inline-flex;align-items:center;gap:22px;margin-bottom:22px;text-align:left}
 .mark-logo{width:clamp(84px,10vw,124px);height:clamp(84px,10vw,124px);flex:none}
 .w1{font:900 clamp(30px,4.4vw,52px)/1.05 "Noto Sans SC",sans-serif;letter-spacing:-.01em}
@@ -47,7 +47,7 @@ h2{font-size:clamp(26px,3.2vw,38px);text-align:center;margin-bottom:10px}
 .hero h1{font-size:clamp(28px,4.4vw,48px);max-width:900px;margin-left:auto;margin-right:auto;color:var(--g);margin:6px 0 10px}
 .sub{color:var(--r);font-weight:800;font-size:clamp(16px,1.9vw,20px);max-width:760px;margin:0 auto}
 html[lang^=zh] .hero h1{font-weight:900}
-.lede{max-width:640px;margin:10px auto 0;color:var(--mute);font-size:16.5px}
+.lede{max-width:760px;margin:14px auto 0;color:var(--mute);font-size:17px}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 20px;border-radius:24px;border:1.5px solid var(--r);background:var(--r);color:#fff;font:800 15px Figtree,"Noto Sans SC",sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{filter:brightness(1.08)}
