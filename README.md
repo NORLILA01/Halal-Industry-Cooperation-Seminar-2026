@@ -1,5 +1,5 @@
-# 中国企业出海与清真市场准入
-UTM 清真产业合作国际研讨会（深圳） · Chinese Companies Going Global and Accessing Halal Markets — UTM International Seminar on Halal Industry Collaborations, Shenzhen. Website (GitHub Pages), English + 中文.
+# International Seminar on Halal Industry Collaborations, Shenzhen 2026
+清真产业合作国际研讨会（深圳）2026 · Theme: Chinese Companies Going Global and Accessing Halal Markets / 中国企业出海与清真市场准入. Website (GitHub Pages), English + 中文.
 
 ## Files
 - `index.html` — content: hero, Tentative Programme, Meet the Panel, Ask the Panel form, Venue & Contact

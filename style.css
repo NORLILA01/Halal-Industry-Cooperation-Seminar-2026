@@ -121,7 +121,7 @@ html[lang^=zh] .hero h1{font-weight:900}
 /* footer */
 .foot{background:var(--g);color:var(--sand);border-top:6px solid var(--gold);text-align:center;padding:36px 0}
 .flogo{width:56px;height:56px;margin-bottom:8px}
-.ft{font-weight:900;font-size:20px;color:#fff;font-family:"Noto Sans SC",sans-serif}
+.ft{font-weight:800;font-size:20px;color:#fff}
 .foot .small{font-size:13px;margin-top:8px;opacity:.8}
 
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
