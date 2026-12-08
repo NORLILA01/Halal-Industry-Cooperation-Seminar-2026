@@ -4,8 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Halal Industry Seminar 2026</title>
-<meta name="claude:search" content="Bilingual English and Chinese event website for a halal industry cooperation preparatory seminar in 2026. Visitors switch language, read the tentative programme, meet the panellists and their expertise, and send a question that goes straight to the chosen panellist's email. Deep green and gold conference landing page.">
+<meta name="claude:search" content="Bilingual English and Chinese event website for a halal industry cooperation preparatory seminar in 2026. Visitors switch language, read the tentative programme, meet the panellists and their expertise, and send a question that goes straight to the chosen panellist's email. Chinese ink-wash style page in rice-paper ivory, ink black, cinnabar red seal and gold, with layered mountain landscape.">
 <meta name="description" content="Halal Industry Cooperation Preparatory Seminar 2026 · 清真产业合作筹备研讨会 2026">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+SC:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,7 +22,7 @@
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a href="#top" class="brand">HALAL<span>2026</span></a>
+    <a href="#top" class="brand"><i>清真</i>Halal Seminar <b>2026</b></a>
     <nav class="links">
       <a href="#programme" data-en="Programme" data-zh="议程">Programme</a>
       <a href="#panel" data-en="Panel" data-zh="嘉宾">Panel</a>
@@ -34,16 +37,36 @@
 </header>
 
 <section id="top" class="hero">
-  <div class="wrap">
-    <h1 class="title-zh">清真产业合作筹备研讨会 2026</h1>
+  <svg class="scape" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f8a80" stop-opacity=".55"/><stop offset="1" stop-color="#f4efe3" stop-opacity="0"/></linearGradient>
+      <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4740" stop-opacity=".75"/><stop offset=".8" stop-color="#f4efe3" stop-opacity="0"/></linearGradient>
+      <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1a17" stop-opacity=".92"/><stop offset=".75" stop-color="#2b2925" stop-opacity=".15"/></linearGradient>
+      <radialGradient id="sun" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#d0443a"/><stop offset="1" stop-color="#a51f18"/></radialGradient>
+      <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".012 .04" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+    </defs>
+    <circle class="sunc" cx="1110" cy="210" r="92" fill="url(#sun)"/>
+    <g filter="url(#ink)">
+      <path fill="url(#m1)" d="M0 470 C120 400 210 330 300 360 S470 250 560 300 S720 380 800 330 S980 210 1080 290 S1260 360 1440 300 V720 H0Z"/>
+      <path fill="url(#m2)" d="M520 720 C600 560 660 470 740 440 S850 330 920 380 S1020 470 1090 430 S1230 330 1300 400 S1400 470 1440 450 V720Z"/>
+      <path fill="url(#m3)" d="M860 720 C930 620 990 540 1060 520 S1150 430 1200 470 S1290 560 1340 540 S1420 500 1440 520 V720Z"/>
+    </g>
+    <g class="birds" fill="none" stroke="#1b1a17" stroke-width="2.2" stroke-linecap="round">
+      <path d="M930 170 q12 -10 22 0 q10 -10 22 0"/><path d="M975 205 q9 -8 17 0 q8 -8 17 0"/><path d="M900 215 q7 -6 13 0 q6 -6 13 0"/>
+    </g>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="seal" aria-hidden="true"><span>清</span><span>真</span><span>合</span><span>作</span></div>
+    <p class="kicker" data-en="Malaysia · China · 2026" data-zh="马来西亚 · 中国 · 二〇二六">Malaysia · China · 2026</p>
+    <h1 class="title-zh">清真产业合作<br>筹备研讨会</h1>
     <p class="title-sub">Halal Industry Cooperation Preparatory Seminar 2026</p>
     <p class="lede" data-en="Bringing together industry, academia and government agencies to shape cross-border halal cooperation between Malaysia and China."
        data-zh="汇聚产业界、学术界与政府机构，共同规划马来西亚与中国之间的跨境清真产业合作。">Bringing together industry, academia and government agencies to shape cross-border halal cooperation between Malaysia and China.</p>
-    <div class="facts">
-      <div><span data-en="Date" data-zh="日期">Date</span><strong>[[ DATE ]]</strong></div>
-      <div><span data-en="Time" data-zh="时间">Time</span><strong>[[ 9:00 AM – 5:00 PM ]]</strong></div>
-      <div><span data-en="Venue" data-zh="地点">Venue</span><strong>[[ VENUE ]]</strong></div>
-    </div>
+    <dl class="facts">
+      <div><dt data-en="Date" data-zh="日期">Date</dt><dd>[[ DATE ]]</dd></div>
+      <div><dt data-en="Time" data-zh="时间">Time</dt><dd>[[ 9:00 AM – 5:00 PM ]]</dd></div>
+      <div><dt data-en="Venue" data-zh="地点">Venue</dt><dd>[[ VENUE ]]</dd></div>
+    </dl>
     <div class="cta">
       <a class="btn" href="#programme" data-en="Tentative Programme" data-zh="暂定议程">Tentative Programme</a>
       <a class="btn ghost" href="#ask" data-en="Ask the Panel" data-zh="向嘉宾提问">Ask the Panel</a>
@@ -53,6 +76,7 @@
 
 <section id="programme" class="sec">
   <div class="wrap">
+    <span class="mark">壹</span>
     <h2 data-en="Tentative Programme" data-zh="暂定议程">Tentative Programme</h2>
     <ol class="agenda">
       <li><time>08:30</time><div data-en="Registration" data-zh="来宾签到">Registration</div></li>
@@ -71,6 +95,7 @@
 
 <section id="panel" class="sec alt">
   <div class="wrap">
+    <span class="mark">贰</span>
     <h2 data-en="Meet the Panel" data-zh="嘉宾介绍">Meet the Panel</h2>
     <div class="panel" id="panelList"></div>
   </div>
@@ -79,7 +104,8 @@
 <section id="ask" class="sec">
   <div class="wrap ask">
     <div>
-      <h2 data-en="Ask the Panel" data-zh="向嘉宾提问">Ask the Panel</h2>
+      <span class="mark">叁</span>
+    <h2 data-en="Ask the Panel" data-zh="向嘉宾提问">Ask the Panel</h2>
       <p class="intro" data-en="Choose a panellist and send your question. It goes straight to the panellist's email, so they can prepare an answer for the session."
          data-zh="请选择嘉宾并提交您的问题。问题将直接发送至该嘉宾的电子邮箱，方便嘉宾在会上准备回答。">Choose a panellist and send your question. It goes straight to the panellist's email, so they can prepare an answer for the session.</p>
     </div>
@@ -98,7 +124,8 @@
 <section id="venue" class="sec alt">
   <div class="wrap two">
     <div>
-      <h2 data-en="Venue" data-zh="会议地点">Venue</h2>
+      <span class="mark">肆</span>
+    <h2 data-en="Venue" data-zh="会议地点">Venue</h2>
       <p><strong>[[ Hall / Hotel name ]]</strong><br>[[ Full address ]]</p>
       <a class="btn small" href="[[ GOOGLE_MAPS_LINK ]]" target="_blank" rel="noopener" data-en="Open in Google Maps" data-zh="在地图中打开">Open in Google Maps</a>
     </div>
@@ -114,7 +141,7 @@
 </section>
 
 <footer class="foot">
-  <div class="wrap">© 2026 清真产业合作筹备研讨会 · Halal Industry Cooperation Preparatory Seminar</div>
+  <div class="wrap"><div class="seal small" aria-hidden="true"><span>清</span><span>真</span><span>合</span><span>作</span></div>© 2026 清真产业合作筹备研讨会 · Halal Industry Cooperation Preparatory Seminar</div>
 </footer>
 
 <script>
