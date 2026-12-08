@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>International Seminar on Halal Industry Collaborations, Shenzhen 2026 · 清真产业合作国际研讨会（深圳）2026</title>
-<meta name="claude:search" content="Bilingual English and Chinese event website for the International Seminar on Halal Industry Collaborations in Shenzhen, on Chinese companies going global and accessing halal markets. Visitors switch language, follow the tentative programme on a horizontal timeline, meet the panellists and their expertise, and send a question that goes straight to the chosen panellist's email. Clean white civic layout with a maroon band, gold and sand accents and rounded cards with coloured top borders.">
+<meta name="claude:search" content="Bilingual English and Chinese event website for the International Seminar on Halal Industry Collaborations in Shenzhen, on Chinese companies going global and accessing halal markets. Visitors switch language, follow the tentative programme on a horizontal timeline, meet the panellists and their expertise, and send a question to the organisers for the Q&A session. Clean white civic layout with a maroon band, gold and sand accents and rounded cards with coloured top borders.">
 <meta name="description" content="International Seminar on Halal Industry Collaborations, Shenzhen 2026 · 清真产业合作国际研讨会（深圳）2026 · Chinese Companies Going Global and Accessing Halal Markets">
 <meta name="theme-color" content="#5c001f">
 <link rel="stylesheet" href="style.css?v=18">
@@ -56,7 +56,7 @@
     <ol class="steps">
       <li><b>1</b><span data-en="Choose a panellist" data-zh="选择嘉宾">Choose a panellist</span></li>
       <li><b>2</b><span data-en="Write your question" data-zh="写下您的问题">Write your question</span></li>
-      <li><b>3</b><span data-en="It goes straight to their email" data-zh="问题直接发送至嘉宾邮箱">It goes straight to their email</span></li>
+      <li><b>3</b><span data-en="We pass it to the panel at Q&amp;A" data-zh="问答环节由主持人转交嘉宾">We pass it to the panel at Q&amp;A</span></li>
     </ol>
     <div class="org">
       <p data-en="Organised by" data-zh="主办单位">Organised by</p>
@@ -76,8 +76,8 @@
 <section id="ask" class="sec">
   <div class="wrap narrow">
     <h2 data-en="Ask the Panel" data-zh="向嘉宾提问">Ask the Panel</h2>
-    <p class="intro" data-en="Choose a panellist and send your question. It goes straight to the panellist's email, so they can prepare an answer for the session."
-       data-zh="请选择嘉宾并提交您的问题。问题将直接发送至该嘉宾的电子邮箱，方便嘉宾在会上准备回答。">Choose a panellist and send your question. It goes straight to the panellist's email, so they can prepare an answer for the session.</p>
+    <p class="intro" data-en="Choose a panellist and send your question. Our secretariat and interpreter collect all questions, translate them and present them to the panel during the Q&amp;A session."
+       data-zh="请选择嘉宾并提交您的问题。秘书处与翻译员将统一收集、翻译所有问题，并在问答环节转交嘉宾回答。">Choose a panellist and send your question. Our secretariat and interpreter collect all questions, translate them and present them to the panel during the Q&amp;A session.</p>
     <form id="qform" class="form" novalidate>
       <div class="row2">
         <label><span data-en="Your name" data-zh="您的姓名">Your name</span><input id="qName" name="name" required autocomplete="name"></label>
@@ -201,11 +201,12 @@
   /* ====== Q&A SETTINGS — edit here / 提问设置 ======
      open:    false = close the question form now / 改成 false 立即关闭提问
      closeAt: the form closes itself at this time, e.g. "2026-12-20T15:30:00+08:00" (Malaysia/China time). "" = no auto close.
-     cc:      interpreter / secretariat email(s) that get a copy of every question, comma separated. "" = none. */
-  const QA = { open: true, closeAt: "", cc: "norlilachngwork@gmail.com" };
+     to:      main recipient of every question (questions are NOT sent to panellists directly).
+     cc:      extra recipients (e.g. secretariat), comma separated. "" = none. */
+  const QA = { open: true, closeAt: "", to: "norlilachngwork@gmail.com", cc: "" };
 
   /* ====== PANEL LIST — edit here / 在此编辑嘉宾资料 ======
-     email: where questions for this panellist are sent. */
+     email: not used for sending (questions go to QA.to); kept for reference. */
   const PANELS = [
     { name:"[[ Panellist 1 name ]]", role_en:"[[ Position, Organisation ]]", role_zh:"[[ 职位，单位 ]]",
       bio_en:"[[ Short introduction, 2–3 sentences ]]", bio_zh:"[[ 简介，2–3 句 ]]",
@@ -223,11 +224,11 @@
 
   const T = {
     en:{ exp:"Expertise", ask:"Ask a question", pick:"Choose a panellist", sending:"Sending…",
-         ok:"Thank you. Your question has been sent to the panellist.", fill:"Please fill in your name, a valid email, the panellist and your question.",
+         ok:"Thank you. Your question has been received and will be passed to the panellist at the Q&A session.", fill:"Please fill in your name, a valid email, the panellist and your question.",
          fail:"Could not send automatically. Your email app will open with the question ready to send.",
          closed:"Questions are now closed. The Q&A session is starting — thank you for your questions!", left:"characters left" },
     zh:{ exp:"专长领域", ask:"向TA提问", pick:"请选择嘉宾", sending:"发送中…",
-         ok:"谢谢！您的问题已发送给嘉宾。", fill:"请填写姓名、有效邮箱、提问对象和问题。",
+         ok:"谢谢！您的问题已收到，将在问答环节转交嘉宾。", fill:"请填写姓名、有效邮箱、提问对象和问题。",
          fail:"无法自动发送，将打开您的邮件应用，问题已填好，请点击发送。",
          closed:"提问已截止，问答环节即将开始，感谢您的提问！", left:"剩余字数" }
   };
@@ -320,7 +321,7 @@
     const payload = Object.assign({ _subject: subject, _replyto: email, _template: 'table', _captcha: 'false' }, fields);
     if (QA.cc) payload._cc = QA.cc;
     try {
-      const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(p.email), {
+      const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(QA.to), {
         method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
         body: JSON.stringify(payload)
       });
@@ -330,7 +331,7 @@
     } catch(err){
       msg.textContent = T[lang].fail; msg.className = 'msg err';
       const body = Object.entries(fields).map(([k,v]) => `${k}:\n${v}`).join('\n\n');
-      location.href = `mailto:${p.email}?${QA.cc ? 'cc=' + encodeURIComponent(QA.cc) + '&' : ''}subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      location.href = `mailto:${QA.to}?${QA.cc ? 'cc=' + encodeURIComponent(QA.cc) + '&' : ''}subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     } finally { send.disabled = false; }
   });
 

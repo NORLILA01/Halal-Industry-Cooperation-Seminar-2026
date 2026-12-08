@@ -31,7 +31,8 @@ const QA = { open: true, closeAt: "", cc: "" };
 ```
 - `open: false` closes the question form immediately (visitors see "提问已截止 / Questions are now closed").
 - `closeAt: "2026-12-20T15:30:00+08:00"` closes it automatically at that time (open pages update within 20 seconds).
-- `cc: "interpreter@example.com"` sends a copy of every question to the interpreter / secretariat.
+- `to:` main recipient of every question (interpreter). Questions are NOT sent to panellists directly.
+- `cc:` extra recipients such as the secretariat, comma separated.
 
 Each question is machine-translated (MyMemory, free) before sending, so the email contains the original Chinese
 question plus an English translation (or the reverse for English questions). If translation fails, the question is
