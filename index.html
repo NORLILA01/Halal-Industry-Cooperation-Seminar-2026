@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halal Industry Seminar 2026</title>
+<meta name="claude:search" content="Bilingual English and Chinese event website for a halal industry cooperation preparatory seminar in 2026. Visitors switch language, read the tentative programme, meet the panellists and their expertise, and send a question that goes straight to the chosen panellist's email. Deep green and gold conference landing page.">
+<meta name="description" content="Halal Industry Cooperation Preparatory Seminar 2026 · 清真产业合作筹备研讨会 2026">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+  HOW TO EDIT / 编辑说明
+  1. Every text has two versions: data-en (English) and data-zh (中文).
+  2. Search for "[[" to find details still to fill in.
+  3. Panel list (names, expertise, EMAIL) is in the PANELS array in the <script> at the bottom.
+============================================================ -->
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">HALAL<span>2026</span></a>
+    <nav class="links">
+      <a href="#programme" data-en="Programme" data-zh="议程">Programme</a>
+      <a href="#panel" data-en="Panel" data-zh="嘉宾">Panel</a>
+      <a href="#ask" data-en="Ask a Question" data-zh="提问">Ask a Question</a>
+      <a href="#venue" data-en="Venue" data-zh="地点">Venue</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" class="on">EN</button>
+      <button data-lang="zh">中文</button>
+    </div>
+  </div>
+</header>
+
+<section id="top" class="hero">
+  <div class="wrap">
+    <h1 class="title-zh">清真产业合作筹备研讨会 2026</h1>
+    <p class="title-sub">Halal Industry Cooperation Preparatory Seminar 2026</p>
+    <p class="lede" data-en="Bringing together industry, academia and government agencies to shape cross-border halal cooperation between Malaysia and China."
+       data-zh="汇聚产业界、学术界与政府机构，共同规划马来西亚与中国之间的跨境清真产业合作。">Bringing together industry, academia and government agencies to shape cross-border halal cooperation between Malaysia and China.</p>
+    <div class="facts">
+      <div><span data-en="Date" data-zh="日期">Date</span><strong>[[ DATE ]]</strong></div>
+      <div><span data-en="Time" data-zh="时间">Time</span><strong>[[ 9:00 AM – 5:00 PM ]]</strong></div>
+      <div><span data-en="Venue" data-zh="地点">Venue</span><strong>[[ VENUE ]]</strong></div>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#programme" data-en="Tentative Programme" data-zh="暂定议程">Tentative Programme</a>
+      <a class="btn ghost" href="#ask" data-en="Ask the Panel" data-zh="向嘉宾提问">Ask the Panel</a>
+    </div>
+  </div>
+</section>
+
+<section id="programme" class="sec">
+  <div class="wrap">
+    <h2 data-en="Tentative Programme" data-zh="暂定议程">Tentative Programme</h2>
+    <ol class="agenda">
+      <li><time>08:30</time><div data-en="Registration" data-zh="来宾签到">Registration</div></li>
+      <li><time>09:00</time><div data-en="Welcome address" data-zh="欢迎致辞">Welcome address</div></li>
+      <li><time>09:30</time><div data-en="Keynote: The direction of halal industry cooperation" data-zh="主旨演讲：清真产业合作的发展方向">Keynote: The direction of halal industry cooperation</div></li>
+      <li><time>10:30</time><div data-en="Coffee break" data-zh="茶歇">Coffee break</div></li>
+      <li><time>11:00</time><div data-en="Panel session 1: Halal certification and standards" data-zh="圆桌论坛一：清真认证与标准">Panel session 1: Halal certification and standards</div></li>
+      <li><time>12:30</time><div data-en="Lunch" data-zh="午餐">Lunch</div></li>
+      <li><time>14:00</time><div data-en="Panel session 2: Halal trade, supply chain and market access" data-zh="圆桌论坛二：清真贸易、供应链与市场准入">Panel session 2: Halal trade, supply chain and market access</div></li>
+      <li><time>15:30</time><div data-en="Q&amp;A with panellists" data-zh="嘉宾问答环节">Q&amp;A with panellists</div></li>
+      <li><time>16:30</time><div data-en="Summary &amp; closing" data-zh="总结与闭幕">Summary &amp; closing</div></li>
+    </ol>
+    <p class="note" data-en="* Programme is tentative and subject to change." data-zh="* 以上为暂定议程，如有变动以现场为准。">* Programme is tentative and subject to change.</p>
+  </div>
+</section>
+
+<section id="panel" class="sec alt">
+  <div class="wrap">
+    <h2 data-en="Meet the Panel" data-zh="嘉宾介绍">Meet the Panel</h2>
+    <div class="panel" id="panelList"></div>
+  </div>
+</section>
+
+<section id="ask" class="sec">
+  <div class="wrap ask">
+    <div>
+      <h2 data-en="Ask the Panel" data-zh="向嘉宾提问">Ask the Panel</h2>
+      <p class="intro" data-en="Choose a panellist and send your question. It goes straight to the panellist's email, so they can prepare an answer for the session."
+         data-zh="请选择嘉宾并提交您的问题。问题将直接发送至该嘉宾的电子邮箱，方便嘉宾在会上准备回答。">Choose a panellist and send your question. It goes straight to the panellist's email, so they can prepare an answer for the session.</p>
+    </div>
+    <form id="qform" class="form" novalidate>
+      <label><span data-en="Your name" data-zh="您的姓名">Your name</span><input id="qName" name="name" required autocomplete="name"></label>
+      <label><span data-en="Your email" data-zh="您的电子邮箱">Your email</span><input id="qEmail" name="email" type="email" required autocomplete="email"></label>
+      <label><span data-en="Organisation (optional)" data-zh="单位（选填）">Organisation (optional)</span><input id="qOrg" name="organisation" autocomplete="organization"></label>
+      <label><span data-en="Question for" data-zh="提问对象">Question for</span><select id="qPanel" required></select></label>
+      <label><span data-en="Your question" data-zh="您的问题">Your question</span><textarea id="qText" name="question" rows="5" required></textarea></label>
+      <button class="btn" type="submit" id="qSend" data-en="Send question" data-zh="提交问题">Send question</button>
+      <p id="qMsg" class="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="venue" class="sec alt">
+  <div class="wrap two">
+    <div>
+      <h2 data-en="Venue" data-zh="会议地点">Venue</h2>
+      <p><strong>[[ Hall / Hotel name ]]</strong><br>[[ Full address ]]</p>
+      <a class="btn small" href="[[ GOOGLE_MAPS_LINK ]]" target="_blank" rel="noopener" data-en="Open in Google Maps" data-zh="在地图中打开">Open in Google Maps</a>
+    </div>
+    <div>
+      <h2 data-en="Contact" data-zh="联系我们">Contact</h2>
+      <ul class="orgs">
+        <li><span data-en="Secretariat" data-zh="秘书处">Secretariat</span>: [[ Name ]]</li>
+        <li><span data-en="Email" data-zh="电子邮件">Email</span>: [[ email@example.com ]]</li>
+        <li><span data-en="Phone / WhatsApp" data-zh="电话 / WhatsApp">Phone / WhatsApp</span>: [[ +60 1x-xxx xxxx ]]</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">© 2026 清真产业合作筹备研讨会 · Halal Industry Cooperation Preparatory Seminar</div>
+</footer>
+
+<script>
+{
+  /* ====== PANEL LIST — edit here / 在此编辑嘉宾资料 ======
+     email: where questions for this panellist are sent. */
+  const PANELS = [
+    { name:"[[ Panellist 1 name ]]", role_en:"[[ Position, Organisation ]]", role_zh:"[[ 职位，单位 ]]",
+      bio_en:"[[ Short introduction, 2–3 sentences ]]", bio_zh:"[[ 简介，2–3 句 ]]",
+      exp_en:["Halal certification","Standards"], exp_zh:["清真认证","标准"], email:"[[ panel1@example.com ]]" },
+    { name:"[[ Panellist 2 name ]]", role_en:"[[ Position, Organisation ]]", role_zh:"[[ 职位，单位 ]]",
+      bio_en:"[[ Short introduction, 2–3 sentences ]]", bio_zh:"[[ 简介，2–3 句 ]]",
+      exp_en:["Halal trade","Export"], exp_zh:["清真贸易","出口"], email:"[[ panel2@example.com ]]" },
+    { name:"[[ Panellist 3 name ]]", role_en:"[[ Position, Organisation ]]", role_zh:"[[ 职位，单位 ]]",
+      bio_en:"[[ Short introduction, 2–3 sentences ]]", bio_zh:"[[ 简介，2–3 句 ]]",
+      exp_en:["Supply chain","Logistics"], exp_zh:["供应链","物流"], email:"[[ panel3@example.com ]]" },
+    { name:"[[ Panellist 4 name ]]", role_en:"[[ Position, Organisation ]]", role_zh:"[[ 职位，单位 ]]",
+      bio_en:"[[ Short introduction, 2–3 sentences ]]", bio_zh:"[[ 简介，2–3 句 ]]",
+      exp_en:["Halal science","Research"], exp_zh:["清真科学","科研"], email:"[[ panel4@example.com ]]" }
+  ];
+
+  const T = {
+    en:{ exp:"Expertise", ask:"Ask a question", pick:"Choose a panellist", sending:"Sending…",
+         ok:"Thank you. Your question has been sent to the panellist.", fill:"Please fill in your name, a valid email, the panellist and your question.",
+         fail:"Could not send automatically. Your email app will open with the question ready to send." },
+    zh:{ exp:"专长领域", ask:"向TA提问", pick:"请选择嘉宾", sending:"发送中…",
+         ok:"谢谢！您的问题已发送给嘉宾。", fill:"请填写姓名、有效邮箱、提问对象和问题。",
+         fail:"无法自动发送，将打开您的邮件应用，问题已填好，请点击发送。" }
+  };
+  let lang = 'en';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const initials = n => n.replace(/\[|\]/g,'').trim().split(/\s+/).slice(0,2).map(w => w[0] || '').join('').toUpperCase();
+
+  function renderPanels(){
+    $('panelList').innerHTML = PANELS.map((p,i) => `
+      <article class="pcard">
+        <div class="avatar">${esc(initials(p.name))}</div>
+        <div>
+          <h3>${esc(p.name)}</h3>
+          <p class="role">${esc(p['role_'+lang])}</p>
+          <p class="bio">${esc(p['bio_'+lang])}</p>
+          <p class="explabel">${T[lang].exp}</p>
+          <ul class="tags">${p['exp_'+lang].map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          <a href="#ask" class="asklink" data-i="${i}">${T[lang].ask} →</a>
+        </div>
+      </article>`).join('');
+    const sel = $('qPanel'), cur = sel.value;
+    sel.innerHTML = `<option value="">${T[lang].pick}</option>` + PANELS.map((p,i) => `<option value="${i}">${esc(p.name)}</option>`).join('');
+    sel.value = cur;
+  }
+
+  const btns = document.querySelectorAll('.lang button');
+  function setLang(l){
+    lang = l;
+    document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-' + l + ']').forEach(el => { el.innerHTML = el.dataset[l]; });
+    btns.forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+    renderPanels();
+    try { localStorage.setItem('lang', l); } catch(e){}
+  }
+  btns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+  $('panelList').addEventListener('click', e => {
+    const a = e.target.closest('.asklink'); if (a) $('qPanel').value = a.dataset.i;
+  });
+
+  /* Questions are emailed through FormSubmit (https://formsubmit.co), a free service
+     that works on GitHub Pages. The first question to each panel email triggers a
+     one-time activation email that the panellist must confirm. */
+  const form = $('qform'), msg = $('qMsg'), send = $('qSend');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = $('qName').value.trim(), email = $('qEmail').value.trim(), org = $('qOrg').value.trim(),
+          text = $('qText').value.trim(), idx = $('qPanel').value;
+    if (!name || !/^\S+@\S+\.\S+$/.test(email) || idx === '' || !text){ msg.textContent = T[lang].fill; msg.className = 'msg err'; return; }
+    const p = PANELS[+idx], subject = `Seminar Halal 2026 – Question for ${p.name}`;
+    send.disabled = true; msg.textContent = T[lang].sending; msg.className = 'msg';
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(p.email), {
+        method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify({ _subject:subject, _replyto:email, _template:'table', _captcha:'false',
+                               Name:name, Email:email, Organisation:org || '-', Question:text })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok || String(d.success) === 'false') throw new Error('send failed');
+      msg.textContent = T[lang].ok; msg.className = 'msg ok'; form.reset();
+    } catch(err){
+      msg.textContent = T[lang].fail; msg.className = 'msg err';
+      const body = `Name: ${name}\nEmail: ${email}\nOrganisation: ${org || '-'}\n\nQuestion:\n${text}`;
+      location.href = `mailto:${p.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    } finally { send.disabled = false; }
+  });
+
+  let saved = null; try { saved = localStorage.getItem('lang'); } catch(e){}
+  setLang(saved === 'zh' ? 'zh' : 'en');
+}
+</script>
+</body>
+</html>
