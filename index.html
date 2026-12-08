@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>中国企业出海与清真市场准入 · UTM 中马产学研与清真产业合作研讨会</title>
-<meta name="claude:search" content="Bilingual English and Chinese event website for the UTM China–Malaysia seminar on Chinese companies going global and accessing halal markets. Visitors switch language, follow the tentative programme on a horizontal timeline, meet the panellists and their expertise, and send a question that goes straight to the chosen panellist's email. Clean white civic layout with a UTM maroon band, gold and sand accents and rounded cards with coloured top borders.">
-<meta name="description" content="中国企业出海与清真市场准入 · UTM 中马产学研与清真产业合作研讨会 · Chinese Companies Going Global and Accessing Halal Markets">
+<title>中国企业出海与清真市场准入 · UTM 清真产业合作国际研讨会（深圳）</title>
+<meta name="claude:search" content="Bilingual English and Chinese event website for the UTM International Seminar on Halal Industry Collaborations in Shenzhen, on Chinese companies going global and accessing halal markets. Visitors switch language, follow the tentative programme on a horizontal timeline, meet the panellists and their expertise, and send a question that goes straight to the chosen panellist's email. Clean white civic layout with a UTM maroon band, gold and sand accents and rounded cards with coloured top borders.">
+<meta name="description" content="中国企业出海与清真市场准入 · UTM 清真产业合作国际研讨会（深圳） · Chinese Companies Going Global and Accessing Halal Markets">
 <meta name="theme-color" content="#5c001f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+SC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -27,11 +27,11 @@
   </defs>
 </svg>
 
-<div class="topbar"><svg aria-hidden="true"><use href="#shield"/></svg><span data-en="UTM · China–Malaysia University–Industry–Research Seminar" data-zh="UTM · 中马产学研与清真产业合作研讨会">UTM · China–Malaysia University–Industry–Research Seminar</span></div>
+<div class="topbar"><svg aria-hidden="true"><use href="#shield"/></svg><span data-en="UTM · International Seminar on Halal Industry Collaborations · Shenzhen" data-zh="UTM · 清真产业合作国际研讨会 · 深圳">UTM · International Seminar on Halal Industry Collaborations · Shenzhen</span></div>
 
 <header class="nav">
   <div class="wrap nav-inner">
-    <a href="#top" class="brand"><span>UTM 中马<b>清真</b>研讨会</span></a>
+    <a href="#top" class="brand"><span>UTM <b>Halal</b> Seminar · Shenzhen</span></a>
     <nav class="links">
       <a href="#programme" data-en="Programme" data-zh="议程">Programme</a>
       <a href="#panel" data-en="Panel" data-zh="嘉宾">Panel</a>
@@ -48,7 +48,7 @@
 <section id="top" class="hero">
   <div class="wrap">
     <h1 data-en="Chinese Companies Going Global and Accessing Halal Markets" data-zh="中国企业出海与清真市场准入">Chinese Companies Going Global and Accessing Halal Markets</h1>
-    <p class="sub" data-en="UTM China–Malaysia Seminar on University–Industry–Research and Halal Industry Cooperation" data-zh="UTM 中马产学研与清真产业合作研讨会">UTM China–Malaysia Seminar on University–Industry–Research and Halal Industry Cooperation</p>
+    <p class="sub" data-en="UTM International Seminar on Halal Industry Collaborations, Shenzhen" data-zh="UTM 清真产业合作国际研讨会（深圳）">UTM International Seminar on Halal Industry Collaborations, Shenzhen</p>
     <p class="lede" data-en="The Halal Industry Cooperation Seminar 2026 brings together industry players and experts to explore collaboration opportunities in the halal industry, with a special highlight on the Johor-Singapore Special Economic Zone (JS-SEZ). The seminar focuses on knowledge sharing (halal certification), business networking and strategic partnerships."
        data-zh="清真产业合作研讨会 2026 汇聚产业界人士及专家，共同探讨清真产业的合作机会，并特别聚焦柔新经济特区（JS-SEZ）。研讨会将围绕知识分享（清真认证）、商业网络建立与战略合作展开。">The Halal Industry Cooperation Seminar 2026 brings together industry players and experts to explore collaboration opportunities in the halal industry, with a special highlight on the Johor-Singapore Special Economic Zone (JS-SEZ). The seminar focuses on knowledge sharing (halal certification), business networking and strategic partnerships.</p>
     <div class="cta">
@@ -159,8 +159,8 @@
 <footer class="foot">
   <div class="wrap">
     <p class="ft">中国企业出海与清真市场准入</p>
-    <p>UTM 中马产学研与清真产业合作研讨会</p>
-    <p>UTM China–Malaysia Seminar on University–Industry–Research and Halal Industry Cooperation</p>
+    <p>UTM 清真产业合作国际研讨会（深圳）</p>
+    <p>UTM International Seminar on Halal Industry Collaborations, Shenzhen</p>
     <p class="small" data-en="Organised by [[ Organiser ]]" data-zh="主办单位：[[ 主办单位 ]]">Organised by [[ Organiser ]]</p>
   </div>
 </footer>
@@ -239,7 +239,7 @@
     const name = $('qName').value.trim(), email = $('qEmail').value.trim(), org = $('qOrg').value.trim(),
           text = $('qText').value.trim(), idx = $('qPanel').value;
     if (!name || !/^\S+@\S+\.\S+$/.test(email) || idx === '' || !text){ msg.textContent = T[lang].fill; msg.className = 'msg err'; return; }
-    const p = PANELS[+idx], subject = `UTM China–Malaysia Halal Seminar – Question for ${p.name}`;
+    const p = PANELS[+idx], subject = `UTM International Halal Seminar Shenzhen – Question for ${p.name}`;
     send.disabled = true; msg.textContent = T[lang].sending; msg.className = 'msg';
     try {
       const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(p.email), {

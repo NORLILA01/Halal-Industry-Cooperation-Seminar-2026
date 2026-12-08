@@ -1,5 +1,5 @@
 # 中国企业出海与清真市场准入
-UTM 中马产学研与清真产业合作研讨会 · Chinese Companies Going Global and Accessing Halal Markets — UTM China–Malaysia Seminar on University–Industry–Research and Halal Industry Cooperation. Website (GitHub Pages), English + 中文.
+UTM 清真产业合作国际研讨会（深圳） · Chinese Companies Going Global and Accessing Halal Markets — UTM International Seminar on Halal Industry Collaborations, Shenzhen. Website (GitHub Pages), English + 中文.
 
 ## Files
 - `index.html` — content: hero, Tentative Programme, Meet the Panel, Ask the Panel form, Venue & Contact
