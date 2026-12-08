@@ -147,7 +147,13 @@ html[lang^=zh] .hero h1{font-weight:900}
 
 /* ask-the-panel focus */
 .links a.hl{background:var(--g);color:#fff}
-.btn.big{min-height:54px;padding:10px 30px;font-size:17px;box-shadow:0 10px 24px rgba(92,0,31,.25)}
+.btn.big{min-height:72px;padding:14px 48px;font-size:clamp(20px,2.4vw,26px);border-radius:40px;gap:12px;box-shadow:0 14px 32px rgba(92,0,31,.3)}
+.btn.big .q{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--g);font-size:22px}
+.cta{align-items:center}
+.links a.hl{font-size:16px;padding:11px 20px}
+.asklink{font-size:16px!important;padding:12px 22px!important;min-height:48px!important}
+#qSend{min-height:56px;padding:12px 36px;font-size:19px}
+@media (max-width:600px){.btn.big{width:100%;min-height:64px}}
 .steps{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin:22px auto 0;font-weight:600;font-size:15px}
 .steps li{display:flex;align-items:center;gap:8px}
 .steps b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--g);font-size:14px}
