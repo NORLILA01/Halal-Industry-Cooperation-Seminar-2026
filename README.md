@@ -1,5 +1,5 @@
-# 清真产业合作筹备研讨会 2026
-Halal Industry Cooperation Preparatory Seminar 2026 — website (GitHub Pages). English + 中文.
+# 清真产业合作研讨会 2026
+Halal Industry Cooperation Seminar 2026 — website (GitHub Pages). English + 中文.
 
 ## Files
 - `index.html` — content: hero, Tentative Programme, Meet the Panel, Ask the Panel form, Venue & Contact
