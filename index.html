@@ -82,7 +82,7 @@
     <form id="qform" class="form" novalidate>
       <div class="row2">
         <label><span data-en="Your name" data-zh="您的姓名">Your name</span><input id="qName" name="name" required autocomplete="name"></label>
-        <label><span data-en="Your email" data-zh="您的电子邮箱">Your email</span><input id="qEmail" name="email" type="email" required autocomplete="email"></label>
+        <label><span data-en="Phone number or WeChat ID" data-zh="您的电话号码或微信号">Phone number or WeChat ID</span><input id="qEmail" name="contact" type="text" required autocomplete="tel" placeholder="例如 138 0000 0000 / WeChat ID"></label>
       </div>
       <div class="row2">
         <label><span data-en="Organisation (optional)" data-zh="单位（选填）">Organisation (optional)</span><input id="qOrg" name="organisation" autocomplete="organization"></label>
@@ -225,11 +225,11 @@
 
   const T = {
     en:{ exp:"Expertise", ask:"Ask a question", pick:"Choose a panellist", sending:"Sending…",
-         ok:"Thank you. Your question has been received and will be passed to the panellist at the Q&A session.", fill:"Please fill in your name, a valid email, the panellist and your question.",
+         ok:"Thank you. Your question has been received and will be passed to the panellist at the Q&A session.", fill:"Please fill in your name, phone number or WeChat ID, the panellist and your question.",
          fail:"Could not send automatically. Your email app will open with the question ready to send.",
          closed:"Questions are now closed. The Q&A session is starting — thank you for your questions!", left:"characters left" },
     zh:{ exp:"专长领域", ask:"向TA提问", pick:"请选择嘉宾", sending:"发送中…",
-         ok:"谢谢！您的问题已收到，将在问答环节转交嘉宾。", fill:"请填写姓名、有效邮箱、提问对象和问题。",
+         ok:"谢谢！您的问题已收到，将在问答环节转交嘉宾。", fill:"请填写姓名、电话号码或微信号、提问对象和问题。",
          fail:"无法自动发送，将打开您的邮件应用，问题已填好，请点击发送。",
          closed:"提问已截止，问答环节即将开始，感谢您的提问！", left:"剩余字数" }
   };
@@ -309,7 +309,7 @@
     if (!isOpen()){ applyOpen(); return; }
     const name = $('qName').value.trim(), email = $('qEmail').value.trim(), org = $('qOrg').value.trim(),
           text = $('qText').value.trim(), idx = $('qPanel').value;
-    if (!name || !/^\S+@\S+\.\S+$/.test(email) || idx === '' || !text){ msg.textContent = T[lang].fill; msg.className = 'msg err'; return; }
+    if (!name || email.length < 3 || idx === '' || !text){ msg.textContent = T[lang].fill; msg.className = 'msg err'; return; }
     const p = PANELS[+idx];
     send.disabled = true; msg.textContent = T[lang].sending; msg.className = 'msg';
     const tr = await translate(text);
@@ -317,9 +317,9 @@
     const subject = `[Q&A] Question for ${p.name}: ${short}`;
     const fields = { 'Panellist': p.name, 'Question (original)': text };
     if (tr.text) fields[tr.label] = tr.text;
-    Object.assign(fields, { 'Participant name': name, 'Participant email': email, 'Organisation': org || '-',
+    Object.assign(fields, { 'Participant name': name, 'Phone / WeChat': email, 'Organisation': org || '-',
                             'Sent at': new Date().toLocaleString('en-GB', { timeZone: 'Asia/Kuala_Lumpur' }) + ' (MYT)' });
-    const payload = Object.assign({ _subject: subject, _replyto: email, _template: 'table', _captcha: 'false' }, fields);
+    const payload = Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, fields);
     if (QA.cc) payload._cc = QA.cc;
     try {
       const r = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(QA.to), {
