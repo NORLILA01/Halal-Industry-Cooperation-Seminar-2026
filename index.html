@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Bilingual English and Chinese event website for the International Seminar on Halal Industry Collaborations in Shenzhen, on Chinese companies going global and accessing halal markets. Visitors switch language, follow the tentative programme on a horizontal timeline, meet the panellists and their expertise, and send a question to the organisers for the Q&A session. Clean white civic layout with a maroon band, gold and sand accents and rounded cards with coloured top borders.">
 <meta name="description" content="International Seminar on Halal Industry Collaborations, Shenzhen 2026 · 清真产业合作国际研讨会（深圳）2026 · Chinese Companies Going Global and Accessing Halal Markets">
 <meta name="theme-color" content="#5c001f">
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
 
@@ -75,6 +75,7 @@
 
 <section id="ask" class="sec">
   <div class="wrap narrow">
+    <div class="askbadge" aria-hidden="true">?</div>
     <h2 data-en="Ask the Panel" data-zh="向嘉宾提问">Ask the Panel</h2>
     <p class="intro" data-en="Choose a panellist and send your question. Our secretariat and interpreter collect all questions, translate them and present them to the panel during the Q&amp;A session."
        data-zh="请选择嘉宾并提交您的问题。秘书处与翻译员将统一收集、翻译所有问题，并在问答环节转交嘉宾回答。">Choose a panellist and send your question. Our secretariat and interpreter collect all questions, translate them and present them to the panel during the Q&amp;A session.</p>
@@ -89,10 +90,33 @@
       </div>
       <label><span data-en="Your question" data-zh="您的问题">Your question</span><textarea id="qText" name="question" rows="5" maxlength="480" required></textarea></label>
       <p class="count" id="qCount"></p>
-      <button class="btn" type="submit" id="qSend" data-en="Send question →" data-zh="提交问题 →">Send question →</button>
+      <button class="btn gold" type="submit" id="qSend" data-en="Send question →" data-zh="提交问题 →">Send question →</button>
       <p id="qMsg" class="msg" role="status"></p>
     </form>
     <div id="qClosed" class="closed" hidden></div>
+  </div>
+</section>
+
+<section class="sec themes alt">
+  <div class="wrap">
+    <h2 data-en="Seminar Themes" data-zh="研讨主题">Seminar Themes</h2>
+    <div class="tcards">
+      <article class="tcard" style="--c:#5c001f">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="18" r="2" fill="currentColor"/></svg></span>
+        <h3 data-en="Going Global" data-zh="中国企业出海">Going Global</h3>
+        <p data-en="How Chinese companies can expand into Malaysia and Muslim-majority markets." data-zh="中国企业如何拓展马来西亚及穆斯林市场。">How Chinese companies can expand into Malaysia and Muslim-majority markets.</p>
+      </article>
+      <article class="tcard" style="--c:#f8a617">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z" fill="currentColor"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+        <h3 data-en="Halal Market Access" data-zh="清真市场准入">Halal Market Access</h3>
+        <p data-en="Halal certification, standards, supply chains and compliance." data-zh="清真认证、标准、供应链与合规。">Halal certification, standards, supply chains and compliance.</p>
+      </article>
+      <article class="tcard" style="--c:#5c001f">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 15h9l1.5 4H6z" fill="currentColor"/></svg></span>
+        <h3 data-en="University–Industry–Research" data-zh="产学研合作">University–Industry–Research</h3>
+        <p data-en="Partnerships between Malaysian and Chinese universities and industry." data-zh="马来西亚与中国高校及企业的合作。">Partnerships between Malaysian and Chinese universities and industry.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -117,29 +141,6 @@
     </ol>
     <p class="swipe" data-en="Swipe to see the full programme →" data-zh="左右滑动查看完整议程 →">Swipe to see the full programme →</p>
     <p class="note" data-en="* Programme is tentative and subject to change." data-zh="* 以上为暂定议程，如有变动以现场为准。">* Programme is tentative and subject to change.</p>
-  </div>
-</section>
-
-<section class="sec themes alt">
-  <div class="wrap">
-    <h2 data-en="Seminar Themes" data-zh="研讨主题">Seminar Themes</h2>
-    <div class="tcards">
-      <article class="tcard" style="--c:#5c001f">
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="18" r="2" fill="currentColor"/></svg></span>
-        <h3 data-en="Going Global" data-zh="中国企业出海">Going Global</h3>
-        <p data-en="How Chinese companies can expand into Malaysia and Muslim-majority markets." data-zh="中国企业如何拓展马来西亚及穆斯林市场。">How Chinese companies can expand into Malaysia and Muslim-majority markets.</p>
-      </article>
-      <article class="tcard" style="--c:#f8a617">
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z" fill="currentColor"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
-        <h3 data-en="Halal Market Access" data-zh="清真市场准入">Halal Market Access</h3>
-        <p data-en="Halal certification, standards, supply chains and compliance." data-zh="清真认证、标准、供应链与合规。">Halal certification, standards, supply chains and compliance.</p>
-      </article>
-      <article class="tcard" style="--c:#5c001f">
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 15h9l1.5 4H6z" fill="currentColor"/></svg></span>
-        <h3 data-en="University–Industry–Research" data-zh="产学研合作">University–Industry–Research</h3>
-        <p data-en="Partnerships between Malaysian and Chinese universities and industry." data-zh="马来西亚与中国高校及企业的合作。">Partnerships between Malaysian and Chinese universities and industry.</p>
-      </article>
-    </div>
   </div>
 </section>
 
