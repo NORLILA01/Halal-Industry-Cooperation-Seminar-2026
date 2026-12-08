@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Noto+Sans+SC:wght@400;700;900&display=swap">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -33,9 +33,9 @@
   <div class="wrap nav-inner">
     <a href="#top" class="brand"><span><b>Halal</b> Seminar Shenzhen 2026</span></a>
     <nav class="links">
-      <a href="#programme" data-en="Programme" data-zh="议程">Programme</a>
       <a href="#panel" data-en="Panel" data-zh="嘉宾">Panel</a>
-      <a href="#ask" data-en="Ask a Question" data-zh="提问">Ask a Question</a>
+      <a href="#ask" class="hl" data-en="Ask a Question" data-zh="提问">Ask a Question</a>
+      <a href="#programme" data-en="Programme" data-zh="议程">Programme</a>
       <a href="#venue" data-en="Venue" data-zh="地点">Venue</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
@@ -52,32 +52,47 @@
     <p class="lede" data-en="The Halal Industry Cooperation Seminar 2026 brings together industry players and experts to explore collaboration opportunities in the halal industry, with a special highlight on the Johor-Singapore Special Economic Zone (JS-SEZ). The seminar focuses on knowledge sharing (halal certification), business networking and strategic partnerships."
        data-zh="清真产业合作研讨会 2026 汇聚产业界人士及专家，共同探讨清真产业的合作机会，并特别聚焦柔新经济特区（JS-SEZ）。研讨会将围绕知识分享（清真认证）、商业网络建立与战略合作展开。">The Halal Industry Cooperation Seminar 2026 brings together industry players and experts to explore collaboration opportunities in the halal industry, with a special highlight on the Johor-Singapore Special Economic Zone (JS-SEZ). The seminar focuses on knowledge sharing (halal certification), business networking and strategic partnerships.</p>
     <div class="cta">
-      <a class="btn" href="#programme" data-en="Tentative Programme →" data-zh="暂定议程 →">Tentative Programme →</a>
-      <a class="btn ghost" href="#ask" data-en="Ask the Panel" data-zh="向嘉宾提问">Ask the Panel</a>
+      <a class="btn big" href="#panel" data-en="Ask the Panel →" data-zh="向嘉宾提问 →">Ask the Panel →</a>
+      <a class="btn ghost" href="#programme" data-en="Tentative Programme" data-zh="暂定议程">Tentative Programme</a>
+    </div>
+    <ol class="steps">
+      <li><b>1</b><span data-en="Choose a panellist" data-zh="选择嘉宾">Choose a panellist</span></li>
+      <li><b>2</b><span data-en="Write your question" data-zh="写下您的问题">Write your question</span></li>
+      <li><b>3</b><span data-en="It goes straight to their email" data-zh="问题直接发送至嘉宾邮箱">It goes straight to their email</span></li>
+    </ol>
+    <div class="org">
+      <p data-en="Organised by" data-zh="主办单位">Organised by</p>
+      <div class="logos"><img src="assets/utmspace.png" alt="UTMSPACE" width="700" height="242"><img src="assets/cfirst.jpg" alt="CFiRST – Centre of Research for Fiqh Science &amp; Technology" width="553" height="553"></div>
     </div>
   </div>
 </section>
 
-<section class="sec themes">
+<section id="panel" class="sec alt">
   <div class="wrap">
-    <h2 data-en="Seminar Themes" data-zh="研讨主题">Seminar Themes</h2>
-    <div class="tcards">
-      <article class="tcard" style="--c:#5c001f">
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="18" r="2" fill="currentColor"/></svg></span>
-        <h3 data-en="Going Global" data-zh="中国企业出海">Going Global</h3>
-        <p data-en="How Chinese companies can expand into Malaysia and Muslim-majority markets." data-zh="中国企业如何拓展马来西亚及穆斯林市场。">How Chinese companies can expand into Malaysia and Muslim-majority markets.</p>
-      </article>
-      <article class="tcard" style="--c:#f8a617">
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z" fill="currentColor"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
-        <h3 data-en="Halal Market Access" data-zh="清真市场准入">Halal Market Access</h3>
-        <p data-en="Halal certification, standards, supply chains and compliance." data-zh="清真认证、标准、供应链与合规。">Halal certification, standards, supply chains and compliance.</p>
-      </article>
-      <article class="tcard" style="--c:#5c001f">
-        <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 15h9l1.5 4H6z" fill="currentColor"/></svg></span>
-        <h3 data-en="University–Industry–Research" data-zh="产学研合作">University–Industry–Research</h3>
-        <p data-en="Partnerships between Malaysian and Chinese universities and industry." data-zh="马来西亚与中国高校及企业的合作。">Partnerships between Malaysian and Chinese universities and industry.</p>
-      </article>
-    </div>
+    <h2 data-en="Meet the Panel" data-zh="嘉宾介绍">Meet the Panel</h2>
+    <p class="intro" data-en="Pick the expert whose field matches your question, then tap “Ask a question”." data-zh="选择与您问题相关领域的专家，然后点击“向TA提问”。">Pick the expert whose field matches your question, then tap “Ask a question”.</p>
+    <div class="panel" id="panelList"></div>
+  </div>
+</section>
+
+<section id="ask" class="sec">
+  <div class="wrap narrow">
+    <h2 data-en="Ask the Panel" data-zh="向嘉宾提问">Ask the Panel</h2>
+    <p class="intro" data-en="Choose a panellist and send your question. It goes straight to the panellist's email, so they can prepare an answer for the session."
+       data-zh="请选择嘉宾并提交您的问题。问题将直接发送至该嘉宾的电子邮箱，方便嘉宾在会上准备回答。">Choose a panellist and send your question. It goes straight to the panellist's email, so they can prepare an answer for the session.</p>
+    <form id="qform" class="form" novalidate>
+      <div class="row2">
+        <label><span data-en="Your name" data-zh="您的姓名">Your name</span><input id="qName" name="name" required autocomplete="name"></label>
+        <label><span data-en="Your email" data-zh="您的电子邮箱">Your email</span><input id="qEmail" name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <div class="row2">
+        <label><span data-en="Organisation (optional)" data-zh="单位（选填）">Organisation (optional)</span><input id="qOrg" name="organisation" autocomplete="organization"></label>
+        <label><span data-en="Question for" data-zh="提问对象">Question for</span><select id="qPanel" required></select></label>
+      </div>
+      <label><span data-en="Your question" data-zh="您的问题">Your question</span><textarea id="qText" name="question" rows="5" required></textarea></label>
+      <button class="btn" type="submit" id="qSend" data-en="Send question →" data-zh="提交问题 →">Send question →</button>
+      <p id="qMsg" class="msg" role="status"></p>
+    </form>
   </div>
 </section>
 
@@ -105,32 +120,26 @@
   </div>
 </section>
 
-<section id="panel" class="sec">
+<section class="sec themes alt">
   <div class="wrap">
-    <h2 data-en="Meet the Panel" data-zh="嘉宾介绍">Meet the Panel</h2>
-    <p class="intro" data-en="Experts from industry, academia and government who will share their insights at the seminar." data-zh="来自产业界、学术界和政府机构的专家，将在研讨会上分享真知灼见。">Experts from industry, academia and government who will share their insights at the seminar.</p>
-    <div class="panel" id="panelList"></div>
-  </div>
-</section>
-
-<section id="ask" class="sec alt">
-  <div class="wrap narrow">
-    <h2 data-en="Ask the Panel" data-zh="向嘉宾提问">Ask the Panel</h2>
-    <p class="intro" data-en="Choose a panellist and send your question. It goes straight to the panellist's email, so they can prepare an answer for the session."
-       data-zh="请选择嘉宾并提交您的问题。问题将直接发送至该嘉宾的电子邮箱，方便嘉宾在会上准备回答。">Choose a panellist and send your question. It goes straight to the panellist's email, so they can prepare an answer for the session.</p>
-    <form id="qform" class="form" novalidate>
-      <div class="row2">
-        <label><span data-en="Your name" data-zh="您的姓名">Your name</span><input id="qName" name="name" required autocomplete="name"></label>
-        <label><span data-en="Your email" data-zh="您的电子邮箱">Your email</span><input id="qEmail" name="email" type="email" required autocomplete="email"></label>
-      </div>
-      <div class="row2">
-        <label><span data-en="Organisation (optional)" data-zh="单位（选填）">Organisation (optional)</span><input id="qOrg" name="organisation" autocomplete="organization"></label>
-        <label><span data-en="Question for" data-zh="提问对象">Question for</span><select id="qPanel" required></select></label>
-      </div>
-      <label><span data-en="Your question" data-zh="您的问题">Your question</span><textarea id="qText" name="question" rows="5" required></textarea></label>
-      <button class="btn" type="submit" id="qSend" data-en="Send question →" data-zh="提交问题 →">Send question →</button>
-      <p id="qMsg" class="msg" role="status"></p>
-    </form>
+    <h2 data-en="Seminar Themes" data-zh="研讨主题">Seminar Themes</h2>
+    <div class="tcards">
+      <article class="tcard" style="--c:#5c001f">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z" fill="currentColor"/><circle cx="7" cy="18" r="2" fill="currentColor"/><circle cx="17" cy="18" r="2" fill="currentColor"/></svg></span>
+        <h3 data-en="Going Global" data-zh="中国企业出海">Going Global</h3>
+        <p data-en="How Chinese companies can expand into Malaysia and Muslim-majority markets." data-zh="中国企业如何拓展马来西亚及穆斯林市场。">How Chinese companies can expand into Malaysia and Muslim-majority markets.</p>
+      </article>
+      <article class="tcard" style="--c:#f8a617">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z" fill="currentColor"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>
+        <h3 data-en="Halal Market Access" data-zh="清真市场准入">Halal Market Access</h3>
+        <p data-en="Halal certification, standards, supply chains and compliance." data-zh="清真认证、标准、供应链与合规。">Halal certification, standards, supply chains and compliance.</p>
+      </article>
+      <article class="tcard" style="--c:#5c001f">
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4a1.5 1.5 0 0 0 1.3-2L14 9V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 15h9l1.5 4H6z" fill="currentColor"/></svg></span>
+        <h3 data-en="University–Industry–Research" data-zh="产学研合作">University–Industry–Research</h3>
+        <p data-en="Partnerships between Malaysian and Chinese universities and industry." data-zh="马来西亚与中国高校及企业的合作。">Partnerships between Malaysian and Chinese universities and industry.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -161,7 +170,7 @@
     <p class="ft">International Seminar on Halal Industry Collaborations, Shenzhen 2026</p>
     <p>清真产业合作国际研讨会（深圳）2026</p>
     <p>Chinese Companies Going Global and Accessing Halal Markets · 中国企业出海与清真市场准入</p>
-    <p class="small" data-en="Organised by [[ Organiser ]]" data-zh="主办单位：[[ 主办单位 ]]">Organised by [[ Organiser ]]</p>
+    <p class="small" data-en="Organised by UTMSPACE &amp; CFiRST" data-zh="主办单位：UTMSPACE 与 CFiRST">Organised by UTMSPACE &amp; CFiRST</p>
   </div>
 </footer>
 
@@ -227,7 +236,7 @@
   btns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
   $('panelList').addEventListener('click', e => {
-    const a = e.target.closest('.asklink'); if (a) $('qPanel').value = a.dataset.i;
+    const a = e.target.closest('.asklink'); if (a){ $('qPanel').value = a.dataset.i; setTimeout(() => $('qText').focus({preventScroll:true}), 600); }
   });
 
   /* Questions are emailed through FormSubmit (https://formsubmit.co), a free service
